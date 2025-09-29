@@ -1,0 +1,64 @@
+{
+    "id": "huilderx-ai-fusion",
+    "name": "huilderx-ai-fusion",
+    "description": "huilderx-ai-fusion",
+    "displayName": "huilderx-ai-fusion",
+    "version": "0.0.1",
+    "publisher": "wan-dl",
+    "keywords": [],
+    "engines": {
+        "HBuilderX": "^2.7.0"
+    },
+    "categories": [
+        "Other"
+    ],
+    "main": "./extension",
+    "activationEvents": [
+        "onCommand:AIFusion.translationSelection",
+        "onCommand:AIFusion.settings"
+    ],
+    "contributes": {
+        "commands": [{
+            "command": "AIFusion.translationSelection",
+            "title": "translation"
+        }, {
+            "command": "AIFusion.settings",
+            "title": "Settings"
+        }],
+        "menus": {
+            "menubar/tool": [{
+                    "title": "AI-Fusion",
+                    "group": "z_commands",
+                    "id": "AIFusion"
+                },
+                {
+                    "command": "AIFusion.settings",
+                    "group": "AIFusion@1"
+                }
+            ],
+            "editor/context": [{
+                    "title": "AI-Fusion",
+                    "group": "z_commands",
+                    "id": "AIFusion"
+                }, {
+                    "command": "AIFusion.translationSelection",
+                    "group": "AIFusion@1",
+                    "when": "editorTextFocus"
+                },
+                {
+                    "group": "z_commands"
+                }
+            ]
+        }
+    },
+    "extensionDependencies": [
+        "plugin-manager"
+    ],
+    "dependencies": {
+        "@google/generative-ai": "^0.24.1",
+        "https-proxy-agent": "^7.0.6",
+        "node-fetch": "^2.7.0",
+        "openai": "^5.20.1",
+        "undici": "^6.21.3"
+    }
+}
